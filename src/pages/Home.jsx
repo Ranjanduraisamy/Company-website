@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Art from '../components/Art';
@@ -6,6 +6,9 @@ import { Section, Reveal, ProductGrid, Steps, Draft, useTitle } from '../compone
 import { ContactForm, QuoteForm } from '../components/forms';
 import { products, industries, process, checks } from '../data/content';
 import { company } from '../data/company';
+
+// Loaded separately so the 3D library does not delay the first screen.
+const ContainerShowcase = lazy(() => import('../components/container3d/ContainerShowcase'));
 
 function Hero() {
   const ref = useRef(null);
@@ -32,6 +35,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Suspense fallback={<div className="showcase-loading" />}><ContainerShowcase /></Suspense>
       <Section title="Containers made around the job">
         <Reveal><p className="lead">{company.name} manufactures industrial and commercial containers in {company.location}. Whether the unit stays on a site or travels on a chassis, the design starts with how you will use it.</p></Reveal>
       </Section>
