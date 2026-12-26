@@ -1,31 +1,50 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import Art from '../components/Art';
-import { Section, Reveal, ProductGrid, Steps, Draft, useTitle } from '../components/ui';
-import { ContactForm, QuoteForm } from '../components/forms';
-import { products, industries, process, checks } from '../data/content';
+import { Reveal, useTitle } from '../components/ui';
+import { EnquiryForm } from '../components/forms';
+import { products, industries, capabilities } from '../data/content';
 import { company } from '../data/company';
 
-// Loaded separately so the 3D library does not delay the first screen.
-const ContainerShowcase = lazy(() => import('../components/container3d/ContainerShowcase'));
+// The 3D library loads after the first paint; a still render of the same view shows until then.
+const HeroCanvas = lazy(() => import('../components/container3d/HeroCanvas'));
+
+const cards = ['truck-mounted', 'portable-storage', 'site-office', 'custom-industrial'].map((slug) => products.find((p) => p.slug === slug));
 
 function Hero() {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
+  const [load, setLoad] = useState(false);
+  const [live, setLive] = useState(false);
+  const ready = useCallback(() => setLive(true), []);
+  useEffect(() => {
+    // Parallax needs a mouse or trackpad. Elsewhere the still render is the same view, with nothing to download.
+    if (!window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return undefined;
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+    const id = idle(() => setLoad(true), { timeout: 1500 });
+    return () => (window.cancelIdleCallback || clearTimeout)(id);
+  }, []);
   return (
-    <section className="hero" ref={ref}>
-      <div className="wrap hero-inner">
-        <div>
-          <h1>Engineering Containers. Building Possibilities.</h1>
-          <p>Storage units, site offices, truck and vehicle bodies, and custom industrial containers, made in Karur, Tamil Nadu.</p>
-          <div className="actions"><Link className="btn" to="/contact#quote">Request a quote</Link><Link className="btn ghost" to="/products">See our products</Link></div>
+    <section className="hero">
+      <div className="wrap grid hero-grid">
+        <div className="hero-copy">
+          <h1>BUILT FOR THE NEXT MOVE.</h1>
+          <p>Precision-engineered container solutions for transportation, storage and industry.</p>
+          <div className="actions">
+            <Link className="btn" to="/#collection">EXPLORE OUR SOLUTIONS</Link>
+            <Link className="btn ghost" to="/about">DISCOVER GRT</Link>
+          </div>
         </div>
-        <motion.div style={{ y }} className="hero-art"><Art name="truck" /></motion.div>
+        <div className={`hero-stage ${live ? 'live' : ''}`}>
+          <Art name="hero" eager />
+          {load && <Suspense fallback={null}><HeroCanvas onReady={ready} /></Suspense>}
+        </div>
       </div>
-      <div className="corrugation" aria-hidden="true" />
+      <div className="wrap">
+        <dl className="datum">
+          <div><dt>Shown</dt><dd>20 ft cargo container</dd></div>
+          <div><dt>Finish</dt><dd>White, silver frame</dd></div>
+          <div><dt>Made in</dt><dd>{company.location}</dd></div>
+        </dl>
+      </div>
     </section>
   );
 }
@@ -35,29 +54,67 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Suspense fallback={<div className="showcase-loading" />}><ContainerShowcase /></Suspense>
-      <Section title="Containers made around the job">
-        <Reveal><p className="lead">{company.name} manufactures industrial and commercial containers in {company.location}. Whether the unit stays on a site or travels on a chassis, the design starts with how you will use it.</p></Reveal>
-      </Section>
-      <Section tone="white" title="Our products"><ProductGrid items={products} /></Section>
-      <Section title="About GRT Containers">
-        <div className="split"><Reveal><p>We build steel containers and bodies for businesses that need dependable space, on the ground or on the road.</p><Draft>company history, year established and team details.</Draft><Link className="textlink" to="/about">More about us</Link></Reveal><Art name="office" /></div>
-      </Section>
-      <Section tone="dark" title="Industries and applications"><Steps items={industries} /><Link className="textlink" to="/industries">All industries</Link></Section>
-      <Section title="From requirement to dispatch" intro="How an order moves through the workshop."><Steps items={process} numbered /><Draft>that this process, and the inspection points below, match the workshop.</Draft><Link className="textlink" to="/manufacturing">Manufacturing</Link></Section>
-      <Section tone="dark" title="Quality and engineering">
-        <div className="split"><Art name="workshop" /><div><Steps items={checks.slice(0, 3)} /><Link className="textlink" to="/quality">Our quality approach</Link></div></div>
-      </Section>
-      <Section tone="white" title="Projects and gallery" intro="Photographs of completed GRT work will appear here.">
-        <div className="gallery">{['storage', 'office', 'truck'].map((a) => <div className="frame" key={a}><Art name={a} /></div>)}</div>
-        <Link className="textlink" to="/projects">Open the gallery</Link>
-      </Section>
-      <Section title="Work with us" intro="We welcome applications from fabricators, welders, painters, designers and people who want to learn the trade.">
-        <Link className="btn dark" to="/careers">Apply for a role</Link>
-      </Section>
-      <Section tone="white" title="Request a quote or get in touch">
-        <div className="two"><div><h3>Request a quote</h3><QuoteForm /></div><div><h3>Send a message</h3><ContactForm /></div></div>
-      </Section>
+
+      <section className="section white" id="collection">
+        <div className="wrap">
+          <Reveal className="head"><h2>ENGINEERED FOR EVERY APPLICATION.</h2></Reveal>
+          <div className="collection">
+            {cards.map((p) => (
+              <Reveal key={p.slug} className="card-cell">
+                <Link to={`/products/${p.slug}`} className="card">
+                  <div className="card-art"><Art name={p.art} /></div>
+                  <h3>{p.name}</h3><p>{p.summary}</p><span className="more">Explore product</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <Link className="textlink" to="/products">All products, including vehicle-mounted bodies</Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <Reveal className="head"><h2>PRECISION MEETS PERFORMANCE.</h2><p>Each unit starts with how it will be used. We agree the drawing, build to it, and check the finished container against it.</p></Reveal>
+          {capabilities.map(([title, text, art], i) => (
+            <Reveal key={title} className={`grid capability ${i % 2 ? 'flip' : ''}`}>
+              <div className="capability-art"><Art name={art} /></div>
+              <div className="capability-copy"><h3>{title}</h3><p>{text}</p></div>
+            </Reveal>
+          ))}
+          <Link className="textlink" to="/manufacturing">How an order moves through manufacturing</Link>
+        </div>
+      </section>
+
+      <section className="section white">
+        <div className="wrap grid">
+          <Reveal className="side-head"><h2>Industries served</h2></Reveal>
+          <ul className="rows">{industries.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap grid about">
+          <Reveal className="side-head"><h2>About GRT</h2></Reveal>
+          <Reveal className="about-copy">
+            <p className="lead">GRT Containers is an engineering-focused container manufacturing brand based in Karur, Tamil Nadu.</p>
+            <ul className="principles">
+              <li><h3>Engineering quality</h3><p>Built to an agreed drawing.</p></li>
+              <li><h3>Practical design</h3><p>Openings and fittings that suit the daily job.</p></li>
+              <li><h3>Durability</h3><p>Steel structure and protective coating suited to the site.</p></li>
+              <li><h3>Custom solutions</h3><p>Sizes and layouts adapted to your requirement.</p></li>
+              <li><h3>Manufacturing capability</h3><p>Fabrication, finishing and fit-out for each order.</p></li>
+            </ul>
+            <Link className="textlink" to="/about">More about GRT</Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section white" id="enquiry-section">
+        <div className="wrap grid">
+          <Reveal className="contact-head"><h2>LET'S BUILD SOMETHING THAT MOVES YOUR BUSINESS FORWARD.</h2></Reveal>
+          <div className="contact-form"><EnquiryForm /></div>
+        </div>
+      </section>
     </>
   );
 }

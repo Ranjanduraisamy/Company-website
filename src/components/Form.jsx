@@ -44,7 +44,7 @@ export default function Form({ id, fields, submitLabel, initial = {} }) {
       {fields.map((f) => {
         const fid = `${id}-${f.name}`;
         const common = {
-          id: fid, name: f.name, required: f.required,
+          id: fid, name: f.name, required: f.required, autoComplete: f.autoComplete,
           'aria-invalid': !!errors[f.name], 'aria-describedby': errors[f.name] ? `${fid}-err` : undefined,
         };
         const onChange = (e) => set(f, e.target.value);

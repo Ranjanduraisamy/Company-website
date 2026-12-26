@@ -24,9 +24,9 @@ export const Section = ({ tone = '', title, intro, children }) => (
 
 export const PageHead = ({ title, intro, art }) => (
   <header className="pagehead">
-    <div className="wrap split">
-      <div><h1>{title}</h1><p>{intro}</p></div>
-      {art && <Art name={art} />}
+    <div className="wrap grid">
+      <div className="pagehead-copy"><h1>{title}</h1><p>{intro}</p></div>
+      {art && <div className="pagehead-art"><Art name={art} eager /></div>}
     </div>
   </header>
 );
@@ -53,7 +53,7 @@ export const QuoteBand = () => (
   <section className="section band">
     <div className="wrap band-inner">
       <div><h2>Tell us what you need to store, house or carry</h2><p>Share the size, use and site, and we will take it from there.</p></div>
-      <Link to="/contact#quote" className="btn dark">Request a quote</Link>
+      <Link to="/contact#quote" className="btn">Request a quote</Link>
     </div>
   </section>
 );

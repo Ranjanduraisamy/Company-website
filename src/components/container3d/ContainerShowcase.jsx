@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { buildContainer, H } from './model';
 import { buildEffects } from './effects';
 import Art from '../Art';
+import './ContainerShowcase.css';
 
 // Scroll timeline, as fractions of the pinned distance.
 const SPIN = [0.1, 0.88];
@@ -117,7 +118,7 @@ export default function ContainerShowcase() {
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; current = null; start(); });
     const ro = new ResizeObserver(() => { api?.resize(); if (still) start(); });
 
-    document.fonts.load('800 100px "Manrope Variable"').finally(() => {
+    document.fonts.load('800 100px "Space Grotesk Variable"').finally(() => {
       if (cancelled) return;
       try {
         api = createScene(canvas.current, stage.current, still);

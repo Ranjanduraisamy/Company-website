@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { PageHead, Section, useTitle } from '../components/ui';
-import { QuoteForm } from '../components/forms';
+import { EnquiryForm } from '../components/forms';
 import { products } from '../data/content';
 import NotFound from './NotFound';
 
@@ -21,6 +21,6 @@ export default function ProductDetail() {
       <table><tbody>{['Dimensions', 'Steel grade and thickness', 'Load capacity', 'Surface finish', 'Lead time'].map((r) => <tr key={r}><th scope="row">{r}</th><td>[To be provided by GRT]</td></tr>)}</tbody></table>
       <p><Link className="textlink" to="/products">All products</Link></p>
     </Section>
-    <Section title="Request a quote"><QuoteForm product={p.name} /></Section>
+    <Section title="Request a quote"><EnquiryForm product={p.name} /></Section>
   </>);
 }
