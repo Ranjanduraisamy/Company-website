@@ -50,7 +50,7 @@ export default function Form({ id, fields, submitLabel, initial = {} }) {
         const onChange = (e) => set(f, e.target.value);
         return (
           <div key={f.name} className={`field ${f.wide || f.type === 'file' ? 'wide' : ''}`}>
-            <label htmlFor={fid}>{f.label}{!f.required && ' (optional)'}</label>
+            <label htmlFor={fid}>{f.label}{f.required ? <span className="req" aria-hidden="true"> *</span> : ' (optional)'}</label>
             {f.type === 'textarea' ? <textarea {...common} rows="4" value={values[f.name] || ''} onChange={onChange} />
               : f.type === 'select' ? (
                 <select {...common} value={values[f.name] || ''} onChange={onChange}>

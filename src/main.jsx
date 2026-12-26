@@ -4,7 +4,6 @@ import { BrowserRouter } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
-import '@fontsource/ibm-plex-mono/400.css';
 import './styles/global.css';
 import App from './App';
 

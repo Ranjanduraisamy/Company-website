@@ -1,6 +1,0 @@
-.showcase { height:420vh; background:#e9ebeb; }
-.stage { position:sticky; top:81px; height:calc(100svh - 81px); overflow:hidden; }
-.stage canvas { position:absolute; inset:0; width:100%; height:100%; }
-.stage h2 { position:absolute; top:32px; left:0; right:0; text-align:center; z-index:1; padding:0 20px; }
-.showcase.static { height:auto; } .static .stage { position:relative; top:0; height:min(640px,80svh); }
-.showcase-fallback { position:absolute; inset:25% 10% 5%; }

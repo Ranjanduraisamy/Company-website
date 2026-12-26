@@ -13,7 +13,7 @@ export default function ProductDetail() {
   useTitle(p?.name);
   if (!p) return <NotFound />;
   return (<>
-    <PageHead title={p.name} intro={p.summary} art={p.art} />
+    <PageHead title={p.name} intro={p.summary} art={p.art} photo={p.photo} />
     <Section>
       <div className="two"><div><h2>Typical uses</h2><List items={p.uses} /></div><div><h2>Options to discuss</h2><List items={p.options} /></div></div>
     </Section>

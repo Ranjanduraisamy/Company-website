@@ -3,7 +3,7 @@ import { PageHead, Section, Steps, Draft, QuoteBand, useTitle } from '../compone
 export default function About() {
   useTitle('About us');
   return (<>
-    <PageHead title="About GRT Containers" intro="An industrial and commercial container manufacturer in Karur, Tamil Nadu." art="workshop" />
+    <PageHead title="About GRT Containers" intro="An industrial and commercial container manufacturer in Karur, Tamil Nadu." photo="workshop" />
     <Section title="Who we are">
       <p className="lead">We design and fabricate portable storage, site offices, truck and vehicle bodies, and custom industrial containers.</p>
       <Draft>[company history], [year established], [leadership], [team size] and [facility details].</Draft>

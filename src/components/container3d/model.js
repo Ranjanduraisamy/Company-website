@@ -46,11 +46,12 @@ function sideTexture() {
   return t;
 }
 
-export function buildContainer({ logo = true } = {}) {
+export function buildContainer({ logo = true, rods = null } = {}) {
   const std = (color, roughness = 0.42, metalness = 0.25, extra) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
   const white = std('#f4f5f5', 0.5, 0.1);
   const frame = std('#dde1e3', 0.32, 0.62);
   const metal = std('#aab0b3', 0.22, 0.95);
+  const rod = rods ? std(rods, 0.34, 0.6) : metal;
   const seal = std('#3a4146', 0.8, 0);
   const dark = std('#3b444a', 0.6, 0.4);
   const liner = std('#c3c9cc', 0.7, 0.15, { side: THREE.BackSide });
@@ -115,9 +116,9 @@ export function buildContainer({ logo = true } = {}) {
     box(door, 0.02, dh - 0.1, 0.018, seal, 0.01, 0, -side * (dw - 0.004)); // centre gasket
     for (const f of [0.34, 0.74]) {
       const z = -side * dw * f;
-      add(door, new THREE.CylinderGeometry(0.022, 0.022, dh + 0.14, 10), metal, 0.07, 0, z);
-      for (const y of [-dh / 2 - 0.02, -0.45, 0.45, dh / 2 + 0.02]) box(door, 0.06, 0.07, 0.11, metal, 0.055, y, z);
-      box(door, 0.035, 0.05, 0.34, metal, 0.1, -0.35, z + side * 0.15);
+      add(door, new THREE.CylinderGeometry(0.022, 0.022, dh + 0.14, 10), rod, 0.07, 0, z);
+      for (const y of [-dh / 2 - 0.02, -0.45, 0.45, dh / 2 + 0.02]) box(door, 0.06, 0.07, 0.11, rod, 0.055, y, z);
+      box(door, 0.035, 0.05, 0.34, rod, 0.1, -0.35, z + side * 0.15);
     }
     for (const y of [-0.9, -0.3, 0.3, 0.9]) {
       add(door, new THREE.CylinderGeometry(0.035, 0.035, 0.17, 10), metal, 0.03, y, 0);

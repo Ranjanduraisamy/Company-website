@@ -13,11 +13,11 @@ export const CareerForm = () => <Form id="career" submitLabel="Submit applicatio
     { name: 'resume', label: 'Resume', type: 'file', required: true },
     { name: 'note', label: 'Anything else', type: 'textarea', wide: true }]} />;
 
-export const EnquiryForm = ({ product = '' }) => <Form id="enquiry" submitLabel="Send enquiry" key={product} initial={{ product }}
+export const EnquiryForm = ({ product = '' }) => <Form id="enquiry" submitLabel="Request a Quote" key={product} initial={{ product }}
   fields={[
     { name: 'name', label: 'Name', required: true, autoComplete: 'name' },
-    { name: 'company', label: 'Company', autoComplete: 'organization' },
+    { name: 'company', label: 'Company', required: true, autoComplete: 'organization' },
     { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
     { name: 'phone', label: 'Phone', type: 'tel', required: true, autoComplete: 'tel' },
     { name: 'product', label: 'Product requirement', type: 'select', required: true, wide: true, options: [...products.map((p) => p.name), 'Not sure yet'] },
-    { name: 'details', label: 'Project details', type: 'textarea', required: true, wide: true }]} />;
+    { name: 'details', label: 'Message', type: 'textarea', wide: true }]} />;

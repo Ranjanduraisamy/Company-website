@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import Art from './Art';
+import Photo from './Photo';
 import { company } from '../data/company';
 
 export const Reveal = ({ children, className }) => (
@@ -22,27 +24,28 @@ export const Section = ({ tone = '', title, intro, children }) => (
   </section>
 );
 
-export const PageHead = ({ title, intro, art }) => (
+export const PageHead = ({ title, intro, art, photo }) => (
   <header className="pagehead">
     <div className="wrap grid">
       <div className="pagehead-copy"><h1>{title}</h1><p>{intro}</p></div>
-      {art && <div className="pagehead-art"><Art name={art} eager /></div>}
+      {(photo || art) && <div className="pagehead-art">{photo ? <Photo name={photo} eager /> : <Art name={art} eager />}</div>}
     </div>
   </header>
 );
 
 export const Draft = ({ children }) => <p className="draft"><strong>To be confirmed:</strong> {children}</p>;
 
-export const ProductGrid = ({ items }) => (
-  <div className="products">
-    {items.map((p) => (
-      <Link key={p.slug} to={`/products/${p.slug}`} className="product">
-        <div className="frame"><Art name={p.art} /></div>
-        <h3>{p.name}</h3><p>{p.summary}</p><span className="more">View details</span>
-      </Link>
-    ))}
-  </div>
+export const ProductCard = ({ p }) => (
+  <Link to={`/products/${p.slug}`} className="card tilt">
+    <div className="card-media">{p.photo ? <Photo name={p.photo} width={900} /> : <Art name={p.art} />}</div>
+    <div className="card-body">
+      <h3>{p.name}</h3><p>{p.summary}</p>
+      <span className="more">Explore Product <i aria-hidden="true"><ArrowRight size={16} /></i></span>
+    </div>
+  </Link>
 );
+
+export const ProductGrid = ({ items }) => <div className="products">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>;
 
 export const Steps = ({ items, numbered }) => {
   const Tag = numbered ? 'ol' : 'ul';

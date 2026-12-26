@@ -10,9 +10,9 @@ export const company = {
 };
 
 export const nav = [
-  ['/products', 'Products'], ['/about', 'About'], ['/manufacturing', 'Manufacturing'], ['/contact', 'Contact'],
+  ['/', 'Home'], ['/products', 'Products'], ['/industries', 'Industries'], ['/manufacturing', 'Manufacturing'], ['/about', 'About Us'], ['/contact', 'Contact'],
 ];
 
 export const moreLinks = [
-  ['/industries', 'Industries'], ['/quality', 'Quality'], ['/projects', 'Projects'], ['/careers', 'Careers'],
+  ['/quality', 'Quality'], ['/projects', 'Projects'], ['/careers', 'Careers'], ['/credits', 'Photo credits'],
 ];

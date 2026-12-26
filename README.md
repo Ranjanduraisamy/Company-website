@@ -8,3 +8,6 @@ React + Vite site. `npm install`, then `npm run dev` or `npm run build` (output 
 - Hero 3D view: `src/components/container3d/HeroCanvas.jsx`. The earlier scroll animation (`ContainerShowcase.jsx`) is kept but not shown on any page.
 - Forms are **frontend only**. Nothing is sent or stored.
 - Vercel settings are in `vercel.json`. No environment variables are needed.
+
+## Photos
+`npm run images` downloads the stock photos listed in `docs/ASSET_MANIFEST.md` (also runs before every build).
