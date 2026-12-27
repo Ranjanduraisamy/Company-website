@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Upload, AlertCircle } from 'lucide-react';
+import { Upload, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 const MAX = 5 * 1024 * 1024;
 
@@ -22,6 +22,7 @@ export default function Form({ id, fields, submitLabel, initial = {}, send, sent
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const [shown, setShown] = useState({});
 
   const set = (field, value) => {
     setValues((s) => ({ ...s, [field.name]: value }));
@@ -42,7 +43,7 @@ export default function Form({ id, fields, submitLabel, initial = {}, send, sent
     try {
       const message = await send(values);
       setValues(initial);
-      setStatus(message || sentMessage);
+      setStatus(message ?? sentMessage);
     } catch (err) {
       setStatus(err.message || 'That did not go through. Check your connection and try again.');
     } finally { setBusy(false); }
@@ -72,6 +73,14 @@ export default function Form({ id, fields, submitLabel, initial = {}, send, sent
                   <Upload aria-hidden="true" />
                   <span>{values[f.name]?.name || 'Drop a PDF or Word file here, up to 5 MB, or'}</span>
                   <input {...common} type="file" accept=".pdf,.doc,.docx" onChange={(e) => set(f, e.target.files[0])} />
+                </div>
+              ) : f.type === 'password' ? (
+                <div className="secret">
+                  <input {...common} type={shown[f.name] ? 'text' : 'password'} value={values[f.name] || ''} onChange={onChange} />
+                  <button type="button" onClick={() => setShown((s) => ({ ...s, [f.name]: !s[f.name] }))}
+                    aria-label={`${shown[f.name] ? 'Hide' : 'Show'} ${f.label.toLowerCase()}`} aria-pressed={!!shown[f.name]}>
+                    {shown[f.name] ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+                  </button>
                 </div>
               ) : <input {...common} type={f.type || 'text'} value={values[f.name] || ''} onChange={onChange} />}
             {f.below?.(values[f.name] || '')}

@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import Form from './Form';
-import { authReady, useAuth } from '../lib/auth';
+import { useAuth } from '../lib/auth';
 import { products } from '../data/content';
 
 const person = [
@@ -27,8 +27,6 @@ export function EnquiryForm({ product = '' }) {
   const { user, loading, client, signOut } = useAuth();
   const { pathname } = useLocation();
 
-  // Accounts are not configured yet: keep the preview form, which says nothing is sent.
-  if (!authReady) return <Form id="enquiry" submitLabel="Request a Quote" key={product} initial={{ product }} fields={enquiryFields} />;
   if (loading) return <p>Checking your sign-in…</p>;
   if (!user) {
     const next = encodeURIComponent(`${pathname}#enquiry`);
@@ -54,6 +52,6 @@ export function EnquiryForm({ product = '' }) {
     <p className="signed">Signed in as {user.email} <button type="button" className="linklike" onClick={signOut}>Sign out</button></p>
     <Form id="enquiry" submitLabel="Request a Quote" key={`${user.id}-${product}`} fields={enquiryFields} send={send}
       sentMessage="Request received. We will contact you using the details you gave."
-      initial={{ product, email: user.email, name: user.user_metadata?.name || '' }} />
+      initial={{ product, email: user.email }} />
   </>);
 }

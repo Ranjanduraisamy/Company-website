@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import Form from '../components/Form';
 import Signup from '../components/Signup';
 import { useTitle } from '../components/ui';
-import { authReady, useAuth } from '../lib/auth';
+import { auth, useAuth } from '../lib/auth';
 
 const fields = [
   { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
@@ -12,38 +12,44 @@ const fields = [
 
 export default function Login() {
   const [params, setParams] = useSearchParams();
-  const signup = params.get('mode') === 'signup';
+  const mode = ['signup', 'reset'].includes(params.get('mode')) ? params.get('mode') : 'signin';
+  const title = { signin: 'Sign in', signup: 'Create account', reset: 'Reset password' }[mode];
   const next = params.get('next') || '/contact#enquiry';
   // Only allow paths on this site.
   const safe = next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/contact';
-  const { user, client } = useAuth();
+  const { user, loading, refresh, signOut } = useAuth();
   const navigate = useNavigate();
   const [step, setStep] = useState('email');
-  useTitle(signup ? 'Create account' : 'Sign in');
+  useTitle(title);
 
   // Verifying the code already signs the person in, so wait for the password step before leaving.
-  const midSignup = signup && step !== 'email';
+  const midSignup = mode !== 'signin' && step !== 'email';
   useEffect(() => { if (user && !midSignup) navigate(safe, { replace: true }); }, [user, midSignup, safe, navigate]);
 
   const signIn = async (v) => {
-    const { error } = await (await client()).auth.signInWithPassword({ email: v.email.trim(), password: v.password });
-    if (error) throw new Error(error.message);
+    await auth((a) => a.signIn.email({ email: v.email.trim().toLowerCase(), password: v.password }), 'The email or password is wrong.');
+    if (!(await refresh())) throw new Error('You could not be kept signed in. Allow cookies for this site and try again.');
     return 'Signed in.';
   };
 
-  const toggle = () => { setStep('email'); setParams({ ...(signup ? {} : { mode: 'signup' }), next: safe }, { replace: true }); };
+  const go = (to) => { setStep('email'); setParams({ ...(to === 'signin' ? {} : { mode: to }), next: safe }, { replace: true }); };
+  const link = (to, label) => <button type="button" className="linklike" onClick={() => go(to)}>{label}</button>;
 
   return (
     <section className="pagehead" style={{ minHeight: '100svh' }}>
       <div className="wrap">
         <div className="auth">
-          <h1>{signup ? 'Create account' : 'Sign in'}</h1>
-          <p>An account is needed to request a quote.</p>
-          {signup ? <Signup step={step} setStep={setStep} onDone={() => navigate(safe, { replace: true })} />
-            : <Form id="auth" fields={fields} send={authReady ? signIn : undefined} submitLabel="Sign in"
-                notice={authReady ? undefined : 'Accounts are not connected yet, so you cannot sign in. Nothing you type here is sent or saved.'} />}
-          <p className="auth-switch">{signup ? 'Already have an account?' : 'New here?'}
-            <button type="button" className="linklike" onClick={toggle}>{signup ? 'Sign in' : 'Create an account'}</button></p>
+          <h1>{title}</h1>
+          <p>{mode === 'reset' ? 'We will email you a code, then you choose a new password.' : 'An account is needed to request a quote.'}</p>
+          {user && !midSignup && !loading && <p className="signed">Signed in as {user.email} <button type="button" className="linklike" onClick={signOut}>Sign out</button></p>}
+          {mode === 'signin' ? (<>
+            <Form key="signin" id="auth" fields={fields} send={signIn} submitLabel="Sign in" />
+            <p className="auth-switch">{link('reset', 'Forgot password?')}</p>
+            <p className="auth-switch">New here?{link('signup', 'Create an account')}</p>
+          </>) : (<>
+            <Signup key={mode} reset={mode === 'reset'} step={step} setStep={setStep} onDone={() => navigate(safe, { replace: true })} />
+            <p className="auth-switch">{mode === 'reset' ? 'Remembered it?' : 'Already have an account?'}{link('signin', 'Sign in')}</p>
+          </>)}
         </div>
       </div>
     </section>
