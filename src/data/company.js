@@ -3,8 +3,8 @@ export const company = {
   name: 'GRT Containers',
   tagline: 'Engineering Containers. Building Possibilities.',
   location: 'Karur, Tamil Nadu, India',
-  phone: '',
-  email: '',
+  phone: '+91 9500916737',
+  email: 'ranjanduraisamy4@gmail.com',
   address: '',
   hours: '',
 };
