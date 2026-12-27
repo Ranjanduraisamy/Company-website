@@ -1,11 +1,11 @@
 import { PageHead, Section, Steps, Draft, QuoteBand, useTitle } from '../components/ui';
-import { industries } from '../data/content';
+import IndustryTiles from '../components/IndustryTiles';
 
 export default function Industries() {
   useTitle('Industries');
   return (<>
-    <PageHead title="Industries" intro="Where containers and vehicle bodies are commonly put to work." art="truck" />
-    <Section><Steps items={industries} /><Draft>which of these sectors GRT currently serves.</Draft></Section>
+    <PageHead title="Industries" intro="Where containers and vehicle bodies are commonly put to work." photo="trailers" />
+    <Section><IndustryTiles /><Draft>which of these sectors GRT currently serves.</Draft></Section>
     <QuoteBand />
   </>);
 }

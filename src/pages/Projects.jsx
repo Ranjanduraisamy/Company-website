@@ -12,7 +12,7 @@ export default function Projects() {
   const [filter, setFilter] = useState('All');
   const shown = items.filter((i) => filter === 'All' || i.type === filter);
   return (<>
-    <PageHead title="Projects and gallery" intro="These are illustrations holding the place of photographs from completed work." />
+    <PageHead title="Projects and gallery" intro="These 3D renders hold the place of photographs from completed work." />
     <Section>
       <div className="filters" role="group" aria-label="Filter by product">
         {['All', ...products.map((p) => p.name)].map((f) => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}

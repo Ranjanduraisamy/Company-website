@@ -4,7 +4,10 @@ React + Vite site. `npm install`, then `npm run dev` or `npm run build` (output 
 
 - Company details and placeholders: `src/data/company.js`
 - Page copy (draft, needs GRT's confirmation): `src/data/content.js`
-- Images: illustrations live in `src/components/Art.jsx`. Put photos in `public/images/` and pass `src` to `<Art>`; gallery entries are in `src/pages/Projects.jsx`.
+- Images: 3D renders in `public/images/renders/`. To regenerate, run `npx vite --port 5199` and `python3 tools/render/run.py`. To use photos, put them in `public/images/` and pass `src` to `<Art>`.
+- Hero 3D view: `src/components/container3d/HeroCanvas.jsx`. The earlier scroll animation (`ContainerShowcase.jsx`) is kept but not shown on any page.
 - Forms are **frontend only**. Nothing is sent or stored.
 - Vercel settings are in `vercel.json`. No environment variables are needed.
-- 3D container section: `src/components/container3d/` (timeline in `ContainerShowcase.jsx`, logo in `model.js`).
+
+## Photos
+`npm run images` downloads the stock photos listed in `docs/ASSET_MANIFEST.md` (also runs before every build).
