@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 // Accounts run on Neon. Neither address is a secret: access is controlled by sign-in and by the database rules.
-// Sign-in requests go through this site's own /neon-auth path (see vercel.json), so the session cookie is
+// Sign-in requests go through this site's own /neon-auth path (see api/neon-auth.js), so the session cookie is
 // not a third-party cookie that browsers such as Safari would block.
 const DATA_URL = import.meta.env.VITE_NEON_DATA_API_URL
   || 'https://ep-damp-recipe-bsbwgvrg.apirest.c-7.ap-southeast-1.aws.neon.tech/neondb/rest/v1';
