@@ -24,6 +24,9 @@ export async function auth(call, fallback = 'That did not work. Check your conne
   let message = fallback;
   if (status === 429 || code.includes('TOO_MANY')) message = 'Too many attempts. Wait a minute, then send a new code or try again.';
   else if (code.includes('NOT_VERIFIED') || code.includes('NOT_CONFIRMED')) message = 'This email is not verified yet. Use “Forgot password?” to verify it.';
+  else if (code.includes('ORIGIN')) message = 'Sign-in is not allowed from this web address.';
+  // A short reference for unexpected failures, so a screenshot is enough to find the cause.
+  if (status !== 400 && status !== 401 && status !== 429) message += ` (ref: ${[status, code || String(e.message || '').slice(0, 80)].filter(Boolean).join(' ')})`;
   throw Object.assign(new Error(message), { code, status });
 }
 
