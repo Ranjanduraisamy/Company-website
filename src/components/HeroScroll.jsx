@@ -4,7 +4,6 @@ import { useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Art from './Art';
 
-const circles = ['Engineering', 'Manufacturing', 'Reliability'];
 const notes = ['Corrugated steel side wall', 'Cargo doors and locking rods', 'Corner castings', 'Structural front wall'];
 
 export default function HeroScroll() {
@@ -48,7 +47,6 @@ export default function HeroScroll() {
         </div>
 
         <ul className="annotations" aria-hidden="true">{notes.map((n) => <li key={n}><span>{n}</span></li>)}</ul>
-        <ul className="circles">{circles.map((c) => <li key={c}><span>{c}</span></li>)}</ul>
         <p className="scroll-cue" aria-hidden="true">Scroll to explore</p>
       </div>
     </section>

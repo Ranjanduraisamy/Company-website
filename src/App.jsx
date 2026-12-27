@@ -12,9 +12,10 @@ import Careers from './pages/Careers';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import Credits from './pages/Credits';
+import Login from './pages/Login';
 
 const routes = { '/': Home, '/about': About, '/products': Products, '/products/:slug': ProductDetail, '/industries': Industries,
-  '/manufacturing': Manufacturing, '/quality': Quality, '/projects': Projects, '/careers': Careers, '/contact': Contact, '/credits': Credits, '*': NotFound };
+  '/manufacturing': Manufacturing, '/quality': Quality, '/projects': Projects, '/careers': Careers, '/contact': Contact, '/credits': Credits, '/login': Login, '*': NotFound };
 
 export default function App() {
   return <Layout><Routes>{Object.entries(routes).map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}</Routes></Layout>;

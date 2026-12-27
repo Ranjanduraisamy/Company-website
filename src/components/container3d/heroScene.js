@@ -1,5 +1,5 @@
 // Scroll-driven hero: the container turns front → side → rear while the camera moves,
-// annotations follow their parts, and three glass circles gather into a triangle.
+// and annotations follow their parts.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildContainer, H, L, W } from './model';
@@ -66,7 +66,6 @@ export function createHeroScene({ section, stage, canvas }) {
   const copy = stage.querySelector('.hero-copy');
   const cue = stage.querySelector('.scroll-cue');
   const labels = [...stage.querySelectorAll('.annotations li')];
-  const rings = [...stage.querySelectorAll('.circles li')];
   let width = 1, height = 1;
   const v = new THREE.Vector3(), n = new THREE.Vector3();
 
@@ -74,7 +73,6 @@ export function createHeroScene({ section, stage, canvas }) {
     const narrow = width < 900;
     const { yaw, lift } = sample(p);
     const intro = 1 - range(p, 0.08, 0.2);
-    const gather = range(p, 0.2, 0.82);
     container.root.rotation.y = yaw;
     container.setDoors(range(p, 0.48, 0.57) * (1 - range(p, 0.62, 0.7)) * 0.4);
 
@@ -104,18 +102,6 @@ export function createHeroScene({ section, stage, canvas }) {
       el.classList.toggle('left', x > width * 0.68);
     });
 
-    // Triangle: one circle above the container, two below. They start as a row along the bottom.
-    const size = rings[0].offsetWidth;
-    const spread = narrow ? width * 0.29 : Math.min(width * 0.3, 430);
-    const top = [width / 2, Math.max(size / 2 + 96, height * 0.2)];
-    const low = Math.min(height - size / 2 - 20, height * 0.82);
-    const end = [top, [width / 2 - spread, low], [width / 2 + spread, low]];
-    rings.forEach((el, i) => {
-      const startX = width / 2 + (i - 1) * size * 1.15, startY = height + size;
-      const x = lerp(startX, end[i][0], gather), y = lerp(startY, end[i][1], gather);
-      el.style.opacity = range(p, 0.18, 0.34);
-      el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`;
-    });
   };
 
   let frame = 0, visible = false, current = null, last = 0;

@@ -4,6 +4,7 @@ import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X, ArrowUp, ArrowRight, ChevronDown } from 'lucide-react';
 import { company, nav, moreLinks } from '../data/company';
 import { products } from '../data/content';
+import { useAuth } from '../lib/auth';
 import usePointerEffects from './usePointerEffects';
 
 const Logo = () => <Link to="/" className="logo" aria-label="GRT Containers, home"><b>GRT</b><i aria-hidden="true" /><span>CONTAINERS</span></Link>;
@@ -13,6 +14,7 @@ function Navbar() {
   const [raised, setRaised] = useState(false);
   const { pathname } = useLocation();
   const { scrollY } = useScroll();
+  const { user, signOut } = useAuth();
   useMotionValueEvent(scrollY, 'change', (y) => setRaised(y > 24));
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -42,6 +44,7 @@ function Navbar() {
             );
           })}
           {moreLinks.map(([to, label]) => <NavLink key={to} to={to} className="mobile-only">{label}</NavLink>)}
+          {user ? <button type="button" className="linklike" onClick={signOut}>Sign out</button> : <NavLink to="/login">Sign in</NavLink>}
           <Link to="/contact#quote" className="btn outline small">Request a Quote <ArrowRight size={16} /></Link>
         </nav>
       </div>

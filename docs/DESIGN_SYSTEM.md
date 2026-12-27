@@ -33,10 +33,10 @@ Headings: Space Grotesk. Body: Inter.
 
 ## Spacing, shape, depth
 Spacing steps: 8, 12, 16, 24, 32, 48, 56, 72–128 (section padding).
-Radius: 8 controls, 10 cards, 14 navigation, full circle for arrows and hero circles.
+Radius: 8 controls, 10 cards, 14 navigation, full circle for arrows.
 Borders: 1px rgba(213,217,217,.14); strong .34.
 Shadow: 0 24 60 rgba(0,0,0,.45). Edge light: inset top white 8%, inset left orange 28%.
-Blur: 10 (nav at rest, hero circles), 18 with 140% saturation (panels).
+Blur: 10 (nav at rest), 18 with 140% saturation (panels).
 
 ## Components and states
 | Component | Variants and states |
@@ -58,10 +58,9 @@ Blur: 10 (nav at rest, hero circles), 18 with 140% saturation (panels).
 | 14–34% | Turn to the side wall; headline leaves |
 | 34–56% | Turn to the rear; doors open and close |
 | 56–86% | Continue to the front wall |
-| 18–82% | Three circles move from a row into a triangle |
 | Manufacturing photo | Parallax ±8% |
 | Section headings | Fade and rise 24px, once, 0.5s |
 | Page change | Fade, 0.45s |
-| Reduced motion | No 3D download; still render and a fixed triangle |
+| Reduced motion | No 3D download; still render only |
 
 Scroll and parallax use Framer Motion and a small custom loop. GSAP is not used.
