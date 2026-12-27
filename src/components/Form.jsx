@@ -3,7 +3,7 @@ import { Upload, AlertCircle } from 'lucide-react';
 
 const MAX = 5 * 1024 * 1024;
 
-export function validate(field, value) {
+export function validate(field, value, values = {}) {
   const v = typeof value === 'string' ? value.trim() : value;
   if (field.type === 'file') {
     if (!v) return field.required ? 'Attach your resume.' : '';
@@ -13,7 +13,7 @@ export function validate(field, value) {
   if (!v) return field.required ? `Enter ${field.label.toLowerCase()}.` : '';
   if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter a valid email address, like name@example.com.';
   if (field.type === 'tel' && !/^\+?[\d\s-]{10,15}$/.test(v)) return 'Enter a phone number with 10 to 15 digits.';
-  return '';
+  return field.check?.(value, values) || '';
 }
 
 // Without `send`, nothing is sent or stored and the form says so.
@@ -26,13 +26,13 @@ export default function Form({ id, fields, submitLabel, initial = {}, send, sent
   const set = (field, value) => {
     setValues((s) => ({ ...s, [field.name]: value }));
     setStatus('');
-    if (errors[field.name]) setErrors((s) => ({ ...s, [field.name]: validate(field, value) }));
+    if (errors[field.name]) setErrors((s) => ({ ...s, [field.name]: validate(field, value, { ...values, [field.name]: value }) }));
   };
 
   const onSubmit = async (e) => {
     e.preventDefault();
     const next = {};
-    fields.forEach((f) => { const m = validate(f, values[f.name]); if (m) next[f.name] = m; });
+    fields.forEach((f) => { const m = validate(f, values[f.name], values); if (m) next[f.name] = m; });
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) e.currentTarget.elements[first].focus();
@@ -54,7 +54,7 @@ export default function Form({ id, fields, submitLabel, initial = {}, send, sent
       {fields.map((f) => {
         const fid = `${id}-${f.name}`;
         const common = {
-          id: fid, name: f.name, required: f.required, autoComplete: f.autoComplete,
+          id: fid, name: f.name, required: f.required, autoComplete: f.autoComplete, inputMode: f.inputMode, maxLength: f.maxLength,
           'aria-invalid': !!errors[f.name], 'aria-describedby': errors[f.name] ? `${fid}-err` : undefined,
         };
         const onChange = (e) => set(f, e.target.value);
@@ -74,6 +74,7 @@ export default function Form({ id, fields, submitLabel, initial = {}, send, sent
                   <input {...common} type="file" accept=".pdf,.doc,.docx" onChange={(e) => set(f, e.target.files[0])} />
                 </div>
               ) : <input {...common} type={f.type || 'text'} value={values[f.name] || ''} onChange={onChange} />}
+            {f.below?.(values[f.name] || '')}
             {errors[f.name] && <span className="error" id={`${fid}-err`}>{errors[f.name]}</span>}
           </div>
         );

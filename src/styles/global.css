@@ -232,3 +232,11 @@ input,select,textarea { font:inherit; width:100%; min-height:48px; padding:11px 
 .linklike { background:none; border:0; padding:0; font:inherit; color:var(--text); text-decoration:underline; text-decoration-color:var(--accent); cursor:pointer; }
 .signed { display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:16px; font-size:.88rem; color:var(--muted); overflow-wrap:anywhere; }
 .hero.live .hero-poster { transition:none; }
+.step-count { margin-top:24px; font-weight:600; color:var(--text) !important; }
+.sent-to { margin-top:8px; overflow-wrap:anywhere; } .sent-to strong { color:var(--text); }
+.auth .auth-switch { flex-wrap:wrap; column-gap:18px; }
+.meter div { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:6px; }
+.meter i { height:5px; border-radius:3px; background:var(--surface); }
+.meter i.on { background:#ff6b5e; } .meter[data-score="2"] i.on { background:#f2b63c; }
+.meter[data-score="3"] i.on { background:#8fce6a; } .meter[data-score="4"] i.on { background:#46c98b; }
+.meter span { font-size:.82rem; color:var(--muted); }

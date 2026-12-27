@@ -4,8 +4,11 @@ Until these steps are done, the sign-in and create-account forms are visible but
 
 1. Create a free project at https://supabase.com.
 2. SQL Editor → paste `supabase/schema.sql` → Run.
-3. Authentication → Sign In / Providers → Email: turn **Confirm email** off.
-   (With it on, Supabase's built-in mail only reaches your own team. To keep it on, set up custom SMTP first.)
+3. Emails for the verification code (needed before anyone can sign up):
+   - Authentication → Emails → SMTP Settings: add your own email sending service (custom SMTP).
+     Supabase's built-in mail only reaches your own team, and new free projects cannot edit its templates.
+   - Authentication → Emails → Templates: in both **Confirm signup** and **Magic Link**, show the code with `{{ .Token }}`.
+   - Authentication → Sign In / Providers → Email: keep email sign-in on, minimum password length 8.
 4. Authentication → URL Configuration: set Site URL to your live website address.
 5. Project Settings → API keys: copy the Project URL and the **publishable** key. Never use the secret key.
 6. Vercel → project → Settings → Environment Variables, add for Production and Preview:
@@ -14,4 +17,4 @@ Until these steps are done, the sign-in and create-account forms are visible but
 7. Vercel → Deployments → Redeploy.
 
 Quote requests appear in Supabase → Table Editor → `quote_requests`. No email alert is sent.
-There is no "forgot password" page yet.
+Forgot password: use **Create an account** with the same email; after the code, you set a new password.
