@@ -37,11 +37,11 @@ export default function Login() {
         <div className="auth">
           <h1>{signup ? 'Create account' : 'Sign in'}</h1>
           <p>An account is needed to request a quote.</p>
-          {authReady ? (<>
-            <Form key={signup ? 'up' : 'in'} id="auth" fields={fields} send={send} submitLabel={signup ? 'Create account' : 'Sign in'} />
-            <p className="auth-switch">{signup ? 'Already have an account?' : 'New here?'}
-              <button type="button" className="linklike" onClick={toggle}>{signup ? 'Sign in' : 'Create an account'}</button></p>
-          </>) : <p className="draft">Accounts are not switched on yet. You can still explore the site and see the quote form.</p>}
+          <Form key={signup ? 'up' : 'in'} id="auth" fields={fields} send={authReady ? send : undefined}
+            submitLabel={signup ? 'Create account' : 'Sign in'}
+            notice={authReady ? undefined : 'Accounts are not connected yet, so you cannot sign in. Nothing you type here is sent or saved.'} />
+          <p className="auth-switch">{signup ? 'Already have an account?' : 'New here?'}
+            <button type="button" className="linklike" onClick={toggle}>{signup ? 'Sign in' : 'Create an account'}</button></p>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 # Switching on sign-in and quote requests
 
-Until these steps are done, the site shows the quote form without a login and says nothing is sent.
+Until these steps are done, the sign-in and create-account forms are visible but sign nobody in, and the quote form works without a login and says nothing is sent.
 
 1. Create a free project at https://supabase.com.
 2. SQL Editor → paste `supabase/schema.sql` → Run.
